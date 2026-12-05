@@ -80,6 +80,3 @@ Allow: /
 
 # Sitemaps
 Sitemap: https://drslon.ru/sitemap.xml
-
-# Host (Yandex)
-Host: https://drslon.ru
