@@ -112,7 +112,10 @@ Payment: bank transfer under ИП contract. Not a large agency - practical solo 
    Write-up: https://krivoshein.site/kak-nastroyka-reklamy-v-yandeks-direkt-pomogla-ooo-atstsniitmash-privlech-bolshe-klientov/
    Landing case: https://direct.krivoshein.site/#case
 
-5. DomainTools - https://domaintools.site/ (own product; see section 5)
+5. SOFTCOMLAN - https://www.softcomlan.com/
+   Custom software development company site on Flask (Python, not WordPress): one-page services, portfolio and a lead-capture form that stores requests and emails them, English UI, non-www to www redirect, SEO baseline (robots, sitemap, llms.txt, ai.txt).
+
+6. DomainTools - https://domaintools.site/ (own product; see section 5)
 
 ## 6a. Live bot examples (own production; do not invent more)
 
