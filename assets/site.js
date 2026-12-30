@@ -298,7 +298,7 @@
     scheduleMatrix();
   }
 
-  /* —— Soft Yandex Metrika (deferred; details on /privacy.html) —— */
+  /* Counter 100254330. Same flags as before. Called only after consent. */
   function loadYandexMetrika() {
     if (window.__ymBooted) return;
     window.__ymBooted = true;
@@ -322,27 +322,52 @@
     });
   }
 
-  function scheduleAnalytics() {
-    const boot = function () { loadYandexMetrika(); };
-    let done = false;
-    const once = function () {
-      if (done) return;
-      done = true;
-      boot();
-    };
-    ['scroll', 'click', 'keydown', 'touchstart', 'pointerdown'].forEach(function (evt) {
-      window.addEventListener(evt, once, { once: true, passive: true });
-    });
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(once, { timeout: 4500 });
-    } else {
-      setTimeout(once, 3000);
-    }
+  /* drslon-metrika-consent: '1' loads the counter, '0' keeps it off, missing asks. */
+  const METRIKA_CONSENT_KEY = 'drslon-metrika-consent';
+  function metrikaConsent() {
+    try { return localStorage.getItem(METRIKA_CONSENT_KEY); } catch (e) { return null; }
   }
-
+  function hideMetrikaBanner() {
+    const banner = document.getElementById('site-consent');
+    if (!banner) return;
+    banner.hidden = true;
+  }
+  function showMetrikaBanner() {
+    const banner = document.getElementById('site-consent');
+    if (!banner) return;
+    banner.hidden = false;
+  }
+  function applyMetrikaConsent() {
+    const value = metrikaConsent();
+    if (value === '1') {
+      hideMetrikaBanner();
+      loadYandexMetrika();
+      return;
+    }
+    if (value === '0') {
+      hideMetrikaBanner();
+      return;
+    }
+    showMetrikaBanner();
+  }
+  const acceptMetrika = document.getElementById('site-consent-accept');
+  const refuseMetrika = document.getElementById('site-consent-refuse');
+  if (acceptMetrika) {
+    acceptMetrika.addEventListener('click', function () {
+      try { localStorage.setItem(METRIKA_CONSENT_KEY, '1'); } catch (e) {}
+      hideMetrikaBanner();
+      loadYandexMetrika();
+    });
+  }
+  if (refuseMetrika) {
+    refuseMetrika.addEventListener('click', function () {
+      try { localStorage.setItem(METRIKA_CONSENT_KEY, '0'); } catch (e) {}
+      hideMetrikaBanner();
+    });
+  }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', scheduleAnalytics);
+    document.addEventListener('DOMContentLoaded', applyMetrikaConsent);
   } else {
-    scheduleAnalytics();
+    applyMetrikaConsent();
   }
 })();
