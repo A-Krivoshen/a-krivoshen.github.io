@@ -115,8 +115,8 @@
             <span class="lang-en">There is no separate CRM or lead database on this site. The site does not collect contacts. Contact is only via <strong>MAX</strong> (<a href="https://krivoshein.site/max/" target="_blank" rel="noopener noreferrer">krivoshein.site/max/</a>) and Telegram (<a href="https://t.me/DrSlon" target="_blank" rel="noopener noreferrer">t.me/DrSlon</a>). After delivery to MAX, storage and delivery follow MAX rules; the Operator sees the chat as the recipient.</span>
           </p>
           <p class="item-body">
-            <span class="lang-ru">На страницах может быть встроен <strong>чат-помощник (виджет KRV Assistant)</strong> с endpoint <code>support.krivoshein.site</code>. Вопросы обрабатывает GigaChat ПАО Сбербанк. Переписка хранится не больше 24 часов. При обращении текст может обрабатываться сервисом поддержки и при необходимости <strong>пересылаться в канал MAX</strong> для ответа Оператора, без создания карточки клиента в CRM на drslon.ru.</span>
-            <span class="lang-en">Pages may include the <strong>KRV Assistant chat widget</strong> served from <code>support.krivoshein.site</code>. Questions are processed by GigaChat of Sberbank PJSC. The conversation is stored for no more than 24 hours. Messages may be processed by the support endpoint and, if needed, <strong>forwarded to the MAX channel</strong> for the Operator to reply, without creating a CRM card on drslon.ru.</span>
+            <span class="lang-ru">На страницах может быть встроен <strong>чат-помощник (виджет KRV Assistant)</strong> с endpoint <code>support.krivoshein.site</code>. Вопросы обрабатывает GigaChat ПАО Сбербанк. Переписка хранится не больше 24 часов. Помощник не собирает контакты и не пересылает заявки.</span>
+            <span class="lang-en">Pages may include the <strong>KRV Assistant chat widget</strong> served from <code>support.krivoshein.site</code>. Questions are processed by GigaChat of Sberbank PJSC. The conversation is stored for no more than 24 hours. The assistant does not collect contacts and does not forward requests.</span>
           </p>
           <p class="item-body">
             <span class="lang-ru">Сайт работает на собственном сервере Оператора в России. Исходный код лежит в репозитории GitHub (см. п. 8). На сайте нет серверной формы заявки с сохранением анкеты в базе Оператора.</span>
@@ -163,8 +163,8 @@
 
           <h2>4. <span class="lang-ru">Область применения</span><span class="lang-en">Scope</span></h2>
           <p class="item-body">
-            <span class="lang-ru">Политика действует для <a href="https://drslon.ru/">https://drslon.ru/</a>, связанных страниц (включая настоящий документ), машинных индексов (<code>llms.txt</code>, <code>ai.txt</code> и т.п.) и встроенного чат-помощника / виджета, если он используется для пересылки обращения.</span>
-            <span class="lang-en">This Policy covers <a href="https://drslon.ru/">https://drslon.ru/</a>, related pages (including this document), machine indexes (<code>llms.txt</code>, <code>ai.txt</code>, etc.) and the embedded chat assistant/widget when used to forward a request.</span>
+            <span class="lang-ru">Политика действует для <a href="https://drslon.ru/">https://drslon.ru/</a>, связанных страниц (включая настоящий документ), машинных индексов (<code>llms.txt</code>, <code>ai.txt</code> и т.п.) и встроенного чат-помощника. Помощник не собирает контакты и не пересылает заявки.</span>
+            <span class="lang-en">This Policy covers <a href="https://drslon.ru/">https://drslon.ru/</a>, related pages (including this document), machine indexes (<code>llms.txt</code>, <code>ai.txt</code>, etc.) and the embedded chat assistant. The assistant does not collect contacts and does not forward requests.</span>
           </p>
           <p class="item-body">
             <span class="lang-ru">Мессенджер MAX - отдельный сервис. После передачи сообщения в канал/чат MAX действуют правила и зона ответственности платформы MAX. Оператор отвечает за содержание своей переписки как сторона диалога, но не подменяет собой оператора платформы MAX.</span>
@@ -183,8 +183,8 @@
           </p>
           <p class="item-body">
             <strong>5.2.</strong>
-            <span class="lang-ru"> Чат-виджет / помощник на сайте (KRV Assistant): скрипт загружается с <code>https://support.krivoshein.site/widget/krv-assistant.js</code>, API <code>https://support.krivoshein.site/api/v1</code>. Вопросы обрабатывает GigaChat ПАО Сбербанк. Переписка хранится не больше 24 часов. Если вы пишете в виджет, текст обращения может обрабатываться endpoint поддержки и <strong>пересылаться в канал MAX</strong> Оператора для ответа. Это транспорт заявки, а не анкета в базе сайта. Не отправляйте пароли, полные платёжные реквизиты и избыточные сведения.</span>
-            <span class="lang-en"> On-site chat widget (KRV Assistant): script from <code>https://support.krivoshein.site/widget/krv-assistant.js</code>, API <code>https://support.krivoshein.site/api/v1</code>. Questions are processed by GigaChat of Sberbank PJSC. The conversation is stored for no more than 24 hours. Messages may be processed by the support endpoint and <strong>forwarded to the Operator MAX channel</strong>. This is lead transport, not a form stored in a site database. Do not send passwords, full payment details or unnecessary sensitive data.</span>
+            <span class="lang-ru"> Чат-виджет / помощник на сайте (KRV Assistant): скрипт загружается с <code>https://support.krivoshein.site/widget/krv-assistant.js</code>, API <code>https://support.krivoshein.site/api/v1</code>. Вопросы обрабатывает GigaChat ПАО Сбербанк. Переписка хранится не больше 24 часов. Помощник не собирает контакты и не пересылает заявки. Не отправляйте пароли, полные платёжные реквизиты и избыточные сведения.</span>
+            <span class="lang-en"> On-site chat widget (KRV Assistant): script from <code>https://support.krivoshein.site/widget/krv-assistant.js</code>, API <code>https://support.krivoshein.site/api/v1</code>. Questions are processed by GigaChat of Sberbank PJSC. The conversation is stored for no more than 24 hours. The assistant does not collect contacts and does not forward requests. Do not send passwords, full payment details or unnecessary sensitive data.</span>
           </p>
           <p class="item-body">
             <strong>5.3.</strong>
@@ -205,7 +205,7 @@
           <h2>6. <span class="lang-ru">Цели обработки</span><span class="lang-en">Purposes</span></h2>
           <ul class="privacy-list">
             <li><span class="lang-ru">приём и ответ на заявки через MAX и Telegram;</span><span class="lang-en">receiving and answering requests via MAX and Telegram;</span></li>
-            <li><span class="lang-ru">работа чат-виджета и пересылка обращения в рабочий канал;</span><span class="lang-en">chat widget operation and forwarding requests to the work channel;</span></li>
+            <li><span class="lang-ru">работа чат-помощника: вопросы обрабатывает GigaChat, переписка не больше 24 часов;</span><span class="lang-en">chat assistant: GigaChat processes questions, conversation kept for no more than 24 hours;</span></li>
             <li><span class="lang-ru">учёт посещаемости (Яндекс.Метрика);</span><span class="lang-en">traffic measurement (Yandex Metrica);</span></li>
             <li><span class="lang-ru">улучшение структуры, контента и удобства сайта;</span><span class="lang-en">improving site structure, content and usability;</span></li>
             <li><span class="lang-ru">безопасность и защита от злоупотреблений;</span><span class="lang-en">security and abuse prevention;</span></li>
@@ -237,7 +237,7 @@
             <span class="lang-en">Data may be processed involving:</span>
           </p>
           <ul class="privacy-list">
-            <li><span class="lang-ru"><strong>GitHub, Inc.</strong> хранит публичный исходный код. Сайт с GitHub Pages не отдаётся: его отдаёт собственный сервер Оператора в России;</span><span class="lang-en"><strong>GitHub, Inc.</strong> stores the public source code. The site is not served from GitHub Pages: the Operator's own server in Russia serves it;</span></li>
+            <li><span class="lang-ru"><strong>GitHub, Inc.</strong> хранит публичный исходный код. Сайт работает на собственном сервере Оператора в России;</span><span class="lang-en"><strong>GitHub, Inc.</strong> stores the public source code. The site runs on the Operator's own server in Russia;</span></li>
             <li><span class="lang-ru"><strong>платформа MAX</strong> - доставка и хранение сообщений/заявок в канале или чате;</span><span class="lang-en"><strong>MAX platform</strong> - delivery and storage of messages/requests in a channel or chat;</span></li>
             <li><span class="lang-ru"><strong>support.krivoshein.site</strong> - endpoint чат-виджета / бота поддержки (инфраструктура Оператора для webhook/API);</span><span class="lang-en"><strong>support.krivoshein.site</strong> - chat widget / support bot endpoint (Operator infrastructure for webhook/API);</span></li>
             <li><span class="lang-ru"><strong>ООО «ЯНДЕКС»</strong> - Яндекс.Метрика;</span><span class="lang-en"><strong>Yandex LLC</strong> - Yandex Metrica;</span></li>
@@ -254,7 +254,7 @@
             <li><span class="lang-ru">тема/язык в localStorage - до удаления вами;</span><span class="lang-en">theme/language in localStorage - until you clear them;</span></li>
             <li><span class="lang-ru">данные Метрики - в сроки Яндекса и настроек счётчика;</span><span class="lang-en">Metrica data - per Yandex and counter settings;</span></li>
             <li><span class="lang-ru">технические логи собственного сервера Оператора в России;</span><span class="lang-en">technical logs of the Operator's own server in Russia;</span></li>
-            <li><span class="lang-ru">промежуточная пересылка виджетом - техническая, без CRM-базы заявок на drslon.ru.</span><span class="lang-en">widget relay - technical, without a lead CRM on drslon.ru.</span></li>
+            <li><span class="lang-ru">переписка чат-помощника: не больше 24 часов, затем удаляется.</span><span class="lang-en">chat assistant conversation: no more than 24 hours, then deleted.</span></li>
           </ul>
 
           <h2>10. <span class="lang-ru">Права субъекта персональных данных</span><span class="lang-en">Data subject rights</span></h2>
@@ -286,8 +286,8 @@
           </p>
           <ul class="privacy-list">
             <li>
-              <span class="lang-ru">MAX (заявки, канал, пересылка):</span>
-              <span class="lang-en">MAX (requests, channel, relay):</span>
+              <span class="lang-ru">MAX (связь через мессенджер):</span>
+              <span class="lang-en">MAX (contact via the messenger):</span>
               <a href="https://legal.max.ru/pp" target="_blank" rel="noopener noreferrer">legal.max.ru/pp</a>,
               <a href="https://legal.max.ru/ps" target="_blank" rel="noopener noreferrer">legal.max.ru/ps</a>
             </li>
