@@ -123,9 +123,8 @@ Payment: bank transfer under ИП contract. Not a large agency - practical solo 
    Takes a request step by step: topic (WordPress, VPS, bots, Yandex Direct, landings, other), description and screenshots, contact for a reply, urgency. The finished request goes straight to the specialist.
    Price: from 40 000 RUB.
 
-2. Site AI assistant
-   Answers about services and prices and passes chat requests to MAX. The widget is not embedded on drslon.ru.
-   Order: https://krivoshein.site/max
+2. Site AI assistant — widget on https://drslon.ru/#bot-assistant
+   Answers about services and prices, knows which page it was opened from, and passes chat requests to MAX. Try it on drslon.ru.
    Price: from 70 000 RUB.
 
 3. Dr.Slon lead link — https://krivoshein.site/max

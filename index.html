@@ -39,9 +39,9 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/site.css?v=20261230nometrika" as="style">
+  <link rel="preload" href="/assets/site.css?v=20261230consent2" as="style">
   <link rel="preload" href="/assets/img/photo.webp" as="image" type="image/webp" imagesrcset="/assets/img/photo.webp" imagesizes="(max-width: 980px) 100vw, 420px">
-  <link rel="stylesheet" href="/assets/site.css?v=20261230nometrika">
+  <link rel="stylesheet" href="/assets/site.css?v=20261230consent2">
   <script>
     (function () {
       try {
@@ -364,14 +364,18 @@
             <span class="lang-en">Site AI assistant</span>
           </h3>
           <p class="case-role">
-            <span class="lang-ru"><strong>Что умеет:</strong> отвечает посетителям по услугам и ценам, учитывает, с какой страницы его открыли, и передаёт заявку из чата в MAX.</span>
-            <span class="lang-en"><strong>What it does:</strong> answers visitors about services and prices, knows which page it was opened from and passes chat requests to MAX.</span>
+            <span class="lang-ru"><strong>Что умеет:</strong> отвечает посетителям по услугам и ценам, учитывает, с какой страницы его открыли, и передаёт заявку из чата в MAX. Работает на этой странице — попробуйте.</span>
+            <span class="lang-en"><strong>What it does:</strong> answers visitors about services and prices, knows which page it was opened from and passes chat requests to MAX. It runs on this page — give it a try.</span>
           </p>
           <p>
             <span class="lang-ru"><strong>Стоимость:</strong> от 70&nbsp;000&nbsp;₽.</span>
             <span class="lang-en"><strong>Price:</strong> from 70,000 RUB.</span>
           </p>
           <div class="case-actions">
+            <button type="button" class="btn-secondary" data-open-krv-assistant>
+              <span class="lang-ru">Попробовать</span>
+              <span class="lang-en">Try it</span>
+            </button>
             <a class="btn" href="https://krivoshein.site/max" target="_blank" rel="noopener noreferrer">
               <span class="lang-ru">Заказать такого бота</span>
               <span class="lang-en">Order a bot like this</span>
@@ -709,7 +713,14 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261230nometrika" defer></script>
+  <div id="site-consent" class="site-consent" role="dialog" aria-label="Уведомление о cookies" hidden>
+    <p class="site-consent__text">Мы используем cookie и Яндекс Метрику для статистики посещений. Метрика включится, только если вы разрешите. Подробнее в <a href="/privacy.html">политике обработки персональных данных</a></p>
+    <div class="site-consent__actions">
+      <button type="button" class="site-consent__btn" id="site-consent-accept">Понятно</button>
+      <button type="button" class="site-consent__btn site-consent__btn--ghost" id="site-consent-refuse">Отказаться</button>
+    </div>
+  </div>
+  <script src="/assets/site.js?v=20261230consent" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -967,7 +978,7 @@
               "name": "ИИ-ассистент сайта",
               "url": "https://drslon.ru/#bot-assistant",
               "applicationCategory": "BusinessApplication",
-              "description": "Ответы по услугам и ценам, контекст страницы, передача заявки из чата в MAX."
+              "description": "Виджет на drslon.ru: ответы по услугам и ценам «от», контекст страницы, уведомление о заявке из чата в MAX."
             }
           },
           {
@@ -1022,5 +1033,26 @@
     ]
   }
   </script>
+<script src="https://support.krivoshein.site/widget/krv-assistant.js?v=20260730r" defer
+  data-api="https://support.krivoshein.site/api/v1"
+  data-side="right"></script>
+<script>
+document.addEventListener("click", function (event) {
+  var opener = event.target && event.target.closest ? event.target.closest("[data-open-krv-assistant]") : null;
+  if (!opener) return;
+  var tries = 0;
+  function openAssistant() {
+    var root = document.querySelector(".krv-assistant");
+    var bubble = document.querySelector(".krv-a-bubble");
+    if (bubble) {
+      if (!root || !root.classList.contains("is-open")) bubble.click();
+      return;
+    }
+    tries += 1;
+    if (tries < 20) setTimeout(openAssistant, 150);
+  }
+  openAssistant();
+});
+</script>
 </body>
 </html>
