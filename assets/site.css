@@ -2003,8 +2003,7 @@ button:focus-visible,
   left: 0;
   right: 0;
   bottom: 0;
-  /* Above the chat bubble (z-index 120) so «Отказаться» stays tappable. */
-  z-index: 130;
+  z-index: 90;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
